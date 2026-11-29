@@ -18,22 +18,26 @@ DMs and group chats behave exactly as without the plugin. Spec: `docs/PRD.md`.
 
 ## Install
 
-The plugin lives in a subdirectory of this repo. Install it from Git on the Hermes host:
+The repo root is the plugin (`plugin.yaml` and `__init__.py` at the top). Install it from Git on the Hermes host:
 
 1. Install, either way:
-   - Dashboard: **Plugins → Install from GitHub / Git URL**, enter `hoangvantuan/hermes-teams/plugin/teams-threads`, click **Install**.
-   - CLI: `hermes plugins install hoangvantuan/hermes-teams/plugin/teams-threads`.
+   - Dashboard: **Plugins → Install from GitHub / Git URL**, enter `hoangvantuan/hermes-teams`, click **Install**.
+   - CLI: `hermes plugins install hoangvantuan/hermes-teams`.
 
-   If an older copy exists (e.g. copied by hand), tick **Force reinstall** (CLI: add `--force`).
+   If an older copy exists (copied by hand, or installed from the old `plugin/teams-threads` subdirectory up to v0.1.3),
+   tick **Force reinstall** (CLI: add `--force`). This also moves the recorded source to the repo root.
 2. Make sure the plugin is enabled (`plugins.enabled` in `config.yaml` contains `teams-threads`).
 3. Restart the gateway (dashboard **Restart Gateway**, or restart the gateway service).
 4. Check `gateway.log` for `[teams-threads] registered ThreadAwareTeamsAdapter v<version>` and `✓ teams connected`.
 
+The plugin folder is a Git checkout, so `docs/` and `tests/` are installed too. Hermes loads only `__init__.py`.
+
 ## Update
 
-- CLI: `hermes plugins update teams-threads`, then restart the gateway. Hermes re-installs from the recorded Git source.
-- Dashboard: the **Git pull** button is not shown for subdirectory installs (no `.git` in the plugin folder).
-  Repeat the Install step with **Force reinstall**, then restart the gateway.
+- CLI: `hermes plugins check-updates` shows whether a newer commit exists; `hermes plugins update teams-threads` pulls it.
+- Dashboard: **Git pull** on the plugin card.
+
+Then restart the gateway.
 
 ## Configuration
 

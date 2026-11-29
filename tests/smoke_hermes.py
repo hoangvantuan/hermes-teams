@@ -1,7 +1,7 @@
 """Smoke test against the REAL Hermes modules (not collected by pytest; no network, no writes).
 
 Run on the Hermes host from a scratch dir, with the gateway's venv python:
-    S=/tmp/tt-$RANDOM; mkdir -p $S/home $S/plugin; cp plugin/teams-threads/* $S/plugin/; cp tests/smoke_hermes.py $S/
+    S=/tmp/tt-$RANDOM; mkdir -p $S/home $S/plugin; cp plugin.yaml *.py $S/plugin/; cp tests/smoke_hermes.py $S/
     cd $S && HOME=$S/home HERMES_HOME=$S/home PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=~/.hermes/hermes-agent \
         <gateway-venv>/bin/python -B smoke_hermes.py $S/plugin; rm -rf $S
 """

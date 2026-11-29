@@ -5,7 +5,7 @@ import pathlib
 import sys
 import types
 
-PLUGIN_DIR = pathlib.Path(__file__).resolve().parent.parent / "plugin" / "teams-threads"
+PLUGIN_DIR = pathlib.Path(__file__).resolve().parent.parent  # repo root is the plugin
 
 
 class FakeTeamsAdapter:

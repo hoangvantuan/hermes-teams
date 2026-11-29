@@ -26,7 +26,7 @@ from .graph_client import GraphClient, GraphError
 
 logger = logging.getLogger(__name__)
 
-VERSION = "0.1.3"                       # keep equal to plugin.yaml (tests/test_adapter.py checks)
+VERSION = "0.1.4"                       # keep equal to plugin.yaml (tests/test_adapter.py checks)
 WATERMARK_KEY = "teams_thread_watermark"
 DEFAULT_BUDGET_TOKENS = 12_000          # fallback when the model's context window is unknown
 DEFAULT_COMPRESSION_THRESHOLD = 0.50
